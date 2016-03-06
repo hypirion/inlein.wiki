@@ -1,8 +1,10 @@
 ## Installation
 
-**Note:** Inlein is currently only working on unix-based systems. If you want to run this on Windows, you will have to wait until issue [#1](https://github.com/hyPiRion/inlein/issues/1) is resolved. Any help to get this working is highly appreciated!
+**Note:** Inlein has been developed and tested out on Linux, and although this should technically work fine on Windows, there _may_ be some issues. If you experience problems with running this on Windows, please comment on issue [#1](https://github.com/hyPiRion/inlein/issues/1). Any help to fix those issues is highly appreciated, and adding extra information about how to install on Windows and run there as well is very welcome.
 
 Inlein is a small executable JAR that you download from the [release pages](https://github.com/hyPiRion/inlein/releases/latest) on GitHub. To run the executable, you need Java JDK **version 7** or later, and preferably a stable Internet connection.
+
+### Installing on OS X/Linux
 
 To be able to run Inlein from the command line and from scripts, it's preferable to place the `inlein` program on your path. I prefer to place them in `~/bin`, and to do that, you can generally do
 
@@ -15,7 +17,7 @@ chmod +x ~/bin/inlein
 
 If you're unsure if you have `~/bin` on your PATH, read the section below before you perform the commands shown above.
 
-### Placing `~/bin` on your PATH
+#### Placing `~/bin` on your PATH
 
 If you're unsure if you have `~/bin` on your path, you can open up a terminal and type in
 
@@ -62,7 +64,7 @@ Several tasks are available:
 
 You can see some mentions of a daemon here: Inlein is split into a client and a background process (daemon) to make startup time for scripts fast. You shouldn't generally have to worry about the daemon, the inlein client will automatically start it up for you and connect to it.
 
-However, the first time you have installed inlein, the daemon will not be available. As such, the inlein client will download the daemon and start it up. Let's try it by calling `--start-daemon` (You can skip this, it will happen automatically if inlein cannot detect a daemon):
+However, the first time you have installed inlein, the daemon will not be available. As such, the inlein client will download the daemon and start it up. Let's try it by calling `--start-daemon` (You can skip this if you want to, it will happen automatically if inlein cannot detect a daemon):
 
 ```shell
 $ inlein --start-daemon
@@ -99,6 +101,8 @@ hello world!
 in your terminal.
 
 ### shebang
+
+**Note:** This will not work on Windows. You have to mentally replace any occurences of `./script.clj my args` with `inlein script.clj my args`. 
 
 If you're like me and prefer to not call `inlein` before a script, you can add in a shebang (`#!`) line at the very beginning of your script like so:
 
@@ -181,7 +185,7 @@ Inlein does not do much magic to the command line arguments, but there is one no
 
 ### Peeking at the actual Java command
 
-If you want to look at what the Java command actually looks like, you can run the command `inlein --sh-cmd script.clj`. This will print out the Java command that will be run if you run `inlein script.clj`/`./script.clj`.
+If you want to look at what the Java command actually looks like, you can run the command `inlein --sh-cmd script.clj`. This will print out the Java command that will be run if you run `inlein script.clj`/`./script.clj` on Linux (not Windows).
 
 Generally you don't want to use this for anything but for debugging. However, in some situations, such as for customised repls, this may be a useful command. See [["Trampolining"|Trampolining]] for some interesting hacks you can use if the inlein client itself gives you some limitations.
 
