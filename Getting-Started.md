@@ -110,11 +110,11 @@ If you're like me and prefer to not call `inlein` before a script, you can add i
 (println "hello world!")
 ```
 
-Then make it executable via `chmod +x hello.clj`. You should now be able to call `./hello.clj`, and it should print out `hello world!` just like previously.
+Then make it executable via `chmod +x hello.clj`. You should now be able to call `./hello.clj`, and it should print out `hello world!` just like the call `inlein hello.clj`.
 
 ### jvm-opts
 
-You've probably noticed that the scripts use quite a bit of time to start up. It's an unfortunate side effect of the Clojure implementation, but you can fix this somewhat by setting the `:jvm-opts` parameter in the inlein map:
+You've probably noticed that the script use quite a bit of time to start up. It's an unfortunate side effect of the Clojure implementation, but you can fix this somewhat by setting the `:jvm-opts` parameter in the inlein map:
 
 ```clj
 #!/usr/bin/env inlein
