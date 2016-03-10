@@ -29,7 +29,7 @@ If you see `/home/[your-username]/bin` on a line, then you have `~/bin` placed o
 
 Some versions of the Bash initialisation file (`~/.bashrc`) script checks if `~/bin` is a directory, and adds it to the path if it exists. So you can try to do `mkdir ~/bin` and open up a new terminal to see if `~/bin` is now added onto your path.
 
-If it is not on your path, you must ass the following line to the end of your initialisation file `~/.bashrc` (or if you're using zsh, `~/.zshrc`):
+If it is not on your path, you must add the following line to the end of your initialisation file `~/.bashrc` (or if you're using zsh, `~/.zshrc`):
 
 ```shell
 PATH="$PATH:$HOME/bin"
@@ -64,7 +64,7 @@ Several tasks are available:
 
 You can see some mentions of a daemon here: Inlein is split into a client and a background process (daemon) to make startup time for scripts fast. You shouldn't generally have to worry about the daemon, the inlein client will automatically start it up for you and connect to it.
 
-However, the first time you have installed inlein, the daemon will not be available. As such, the inlein client will download the daemon and start it up. Let's try it by calling `--start-daemon` (You can skip this if you want to, it will happen automatically if inlein cannot detect a daemon):
+When you have installed inlein for the first time, the daemon will not be available. The inlein client will thus have to download the daemon and start it up, which makes the first boot a bit slow. You can manually do this by typing `inlein --start-daemon`, but you can skip this step without any issues.
 
 ```shell
 $ inlein --start-daemon
@@ -102,7 +102,7 @@ in your terminal.
 
 ### shebang
 
-**Note:** This will not work on Windows. You have to mentally replace any occurences of `./script.clj my args` with `inlein script.clj my args`. 
+**Note:** This will not work on Windows. Whenever you see any occurences of `./script.clj my args`, you should mentally replace it to `inlein script.clj my args`.
 
 If you're like me and prefer to not call `inlein` before a script, you can add in a shebang (`#!`) line at the very beginning of your script like so:
 
@@ -118,7 +118,7 @@ Then make it executable via `chmod +x hello.clj`. You should now be able to call
 
 ### jvm-opts
 
-You've probably noticed that the script use quite a bit of time to start up. It's an unfortunate side effect of the Clojure implementation, but you can fix this somewhat by setting the `:jvm-opts` parameter in the inlein map:
+You've probably noticed that the script use quite a bit of time to start up. It's an unfortunate side effect of the Clojure implementation, and `inlein` attempts to start the script as fast as possible by utilising JVM options. To override the defaults, we can set `:jvm-opts` outselves:
 
 ```clj
 #!/usr/bin/env inlein
@@ -129,9 +129,9 @@ You've probably noticed that the script use quite a bit of time to start up. It'
 (println "hello world!")
 ```
 
-If you try to run the script again, you should notice that it starts up considerably faster. Time it with `time ./hello.clj` and notice the difference!
+If you try to run the script again, you should notice that it starts up considerably slower. Time both with `time ./hello.clj` to verify the difference!
 
-For scripts that aren't compute-heavy, this is a good default to add in. You can also look at [[Faster]] to see how to speed up startup times (or overall time, depending on your needs).
+For scripts that aren't compute-heavy, the default should be fine. You can also look at [[Faster]] to see how to speed up startup times even more (or overall time, depending on your needs).
 
 ### Dependencies
 
@@ -153,7 +153,7 @@ Let's make a small program that reads in JSON to EDN as an example. We will use 
 
 To use a dependency, you use `require` just like you use it in the `ns` macro, but with the arguments quoted.
 
-Notice that Clojure is a dependency too, just like cheshire. If you want to upgrade or downgrade the Clojure version, you just change the version number.
+Notice that Clojure is a dependency too, just like cheshire. If you want to upgrade or downgrade the Clojure version, you just change the version number. You can even use other Clojure-implementations, like [Jaunt](https://github.com/jaunt-lang/jaunt).
 
 ### Command Line Arguments
 
@@ -173,7 +173,7 @@ If you want to do sophisticated command line argument parsing, you should take a
 
 ### `$0`
 
-Inlein does not do much magic to the command line arguments, but there is one notable exception: It will place the name of the script (one usually known as `$0` in shell scripting) as the JVM system property `$0`. To retrieve it, you just have to call `(System/getProperty "$0")`:
+Inlein does not do much magic to command line arguments, but there is one notable exception: It will place the name of the script (one usually known as `$0` in shell scripting) as the JVM system property `$0`. To retrieve it, you just have to call `(System/getProperty "$0")`:
 
 ```clj
 #!/usr/bin/env inlein
