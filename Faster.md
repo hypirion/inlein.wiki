@@ -1,4 +1,10 @@
-Although Inlein itself is a program that starts up quickly, Clojure and the dependencies you drag in may use some time to load, causing slow startup times. There are several ways to reduce the startup time of Clojure scripts, mostly by enabling some jvm options.
+Although Inlein itself is a program that starts up quickly, Clojure and the dependencies you drag in may use some time to load, causing slow startup times. If no `:jvm-opts` are specified, then running inlein is equivalent to adding the following jvm-opts:
+
+```clj
+:jvm-opts ["-XX:+TieredCompilation" "-XX:TieredStopAtLevel=1"]
+```
+
+There are several ways to reduce the startup time of Clojure scripts, mostly by enabling some jvm options. Although two of these are already used by default, we'll go over all mentionable for reference.
 
 ## Tiered Compilation
 
@@ -6,13 +12,11 @@ One common trick is to enable a JVM feature called Tiered Compilation. The featu
 
 You can also get a speed boost by disabling the optimized compilation (which only benefits long-running processes) for your script by adding the setting `"-XX:TieredStopAtLevel=1"`.
 
-Common short-lived Clojure scripts should use both of these:
+Be aware that this can negatively affect performance in the long run. If you do have a long-running processes and want the JVM to fully optimize, you should not stop tiered compilation. This can be done by setting the jvm options to the empty vector:
 
 ```clj
-:jvm-opts ["-XX:+TieredCompilation" "-XX:TieredStopAtLevel=1"]
+:jvm-opts []
 ```
-
-Be aware that this can negatively affect performance in the long run. If you do have a long-running processes and want the JVM to fully optimize, you should not stop tiered compilation. 
 
 ## Disable bytecode verification
 
@@ -32,4 +36,4 @@ Although Inlein is fast, there are some issue that may cause performance issues:
 * Calculating the classpath for many dependencies may be time consuming (usually negligible compared to load times)
 * There is a small JVM running on top of the actual script JVM
 
-If you rarely change your dependencies and jvm options, you can call the shell command directly instead, either by calling it from the command line, or via [["Trampolining"|Trampolining]]. Note that the command will not work on different machines, as the classpath is user-specific and assumes the dependencies are already downloaded. Also note that, if you change the dependencies or jvm-opts, the shell command will obviously change.
+If you rarely change your dependencies and jvm options, you can call the shell command directly instead, either by calling it from the command line, or via [["Trampolining"|Trampolining]]. Note that the command will not work on different machines, as the classpath is user-specific and assumes the dependencies are already downloaded. Also note that, if you change the dependencies or jvm-opts, the shell command will obviously change, and so the call has to be refreshed.
