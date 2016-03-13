@@ -1,6 +1,6 @@
 ## Installation
 
-**Note:** Inlein has been developed and tested out on Linux, and although this should technically work fine on Windows, there _may_ be some issues. If you experience problems with running this on Windows, please comment on issue [#1](https://github.com/hyPiRion/inlein/issues/1). Any help to fix those issues is highly appreciated, and adding extra information about how to install on Windows and run there as well is very welcome.
+**Note:** Inlein has been developed and tested out on Linux, and although this should technically work fine on Windows, there _may_ be some issues. If you experience problems with running this on Windows, please search for [windows issues](https://github.com/hyPiRion/inlein/issues?q=is%3Aissue+label%3Awindows+) in the issue tracker. Any help to fix those issues is highly appreciated, and adding extra information about how to install on Windows and run on this wiki as well is very welcome.
 
 Inlein is a small executable JAR that you download from the [release pages](https://github.com/hyPiRion/inlein/releases/latest) on GitHub. To run the executable, you need Java JDK **version 7** or later, and preferably a stable Internet connection.
 
@@ -68,7 +68,7 @@ When you have installed inlein for the first time, the daemon will not be availa
 
 ```shell
 $ inlein --start-daemon
-Downloading https://github.com/hyPiRion/inlein/releases/download/0.1.0/inlein-daemon-0.1.0-standalone.jar
+Downloading https://github.com/hyPiRion/inlein/releases/download/0.1.0/inlein-daemon-0.1.0-standalone.jar...
 Inlein daemon is now running
 ```
 
@@ -102,7 +102,7 @@ in your terminal.
 
 ### shebang
 
-**Note:** This will not work on Windows. Whenever you see any occurences of `./script.clj my args`, you should mentally replace it to `inlein script.clj my args`.
+**Note:** Shebanging will not work on Windows. Whenever you see any occurences of `./script.clj my args`, you should mentally replace it to `inlein script.clj my args`.
 
 If you're like me and prefer to not call `inlein` before a script, you can add in a shebang (`#!`) line at the very beginning of your script like so:
 
@@ -118,20 +118,20 @@ Then make it executable via `chmod +x hello.clj`. You should now be able to call
 
 ### jvm-opts
 
-You've probably noticed that the script use quite a bit of time to start up. It's an unfortunate side effect of the Clojure implementation, and `inlein` attempts to start the script as fast as possible by utilising JVM options. To override the defaults, we can set `:jvm-opts` outselves:
+You've probably noticed that the script use quite a bit of time to start up. It's an unfortunate side effect of the Clojure implementation, and `inlein` attempts to start the script as fast as possible by utilising JVM options. To override the defaults, we can set `:jvm-opts` outselves (the empty vector, `[]`, unsets the defaults):
 
 ```clj
 #!/usr/bin/env inlein
 
 '{:dependencies [[org.clojure/clojure "1.8.0"]]
-  :jvm-opts ["-XX:+TieredCompilation" "-XX:TieredStopAtLevel=1"]}
+  :jvm-opts []}
 
 (println "hello world!")
 ```
 
-If you try to run the script again, you should notice that it starts up considerably slower. Time both with `time ./hello.clj` to verify the difference!
+If you try to run the script again, you should notice that it starts up considerably slower. Time both with `time ./hello.clj` to check the difference!
 
-For scripts that aren't compute-heavy, the default should be fine. You can also look at [[Faster]] to see how to speed up startup times even more (or overall time, depending on your needs).
+For scripts that aren't compute-heavy, the default JVM options should be fine. You can also look at [[Faster]] to see how to speed up startup times even more (or overall time, depending on your needs).
 
 ### Dependencies
 
