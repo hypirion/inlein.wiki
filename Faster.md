@@ -4,7 +4,9 @@ Although Inlein itself is a program that starts up quickly, Clojure and the depe
 :jvm-opts ["-XX:+TieredCompilation" "-XX:TieredStopAtLevel=1"]
 ```
 
-There are several ways to reduce the startup time of Clojure scripts, mostly by enabling some jvm options. Although two of these are already used by default, we'll go over all mentionable for reference.
+The defaults may change from version to version, but it's only changed as an attempt to speed up programs even more. If the defaults change, only the performance will change, and should not affect the semantics of the program itself. 
+
+There are several ways to reduce the startup time of Clojure scripts, mostly by enabling some JVM options. Although two of these are already used by default, we'll go over all mentionable for reference.
 
 ## Tiered Compilation
 
