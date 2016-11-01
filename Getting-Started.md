@@ -2,7 +2,7 @@
 
 **Note:** Inlein has been developed and tested out on Linux, and although this should technically work fine on Windows, there _may_ be some issues. If you experience problems with running this on Windows, please search for [windows issues](https://github.com/hyPiRion/inlein/issues?q=is%3Aissue+label%3Awindows+) in the issue tracker. Any help to fix those issues is highly appreciated, and adding extra information about how to install on Windows and run on this wiki as well is very welcome.
 
-Inlein is a small executable JAR that you download from the [release pages](https://github.com/hyPiRion/inlein/releases/latest) on GitHub. To run the executable, you need Java JDK **version 7** or later, and preferably a stable Internet connection.
+Inlein is a small executable JAR that you download from the [release pages](https://github.com/hyPiRion/inlein/releases/latest) on GitHub. To run the executable, you need Java JDK **version 7** or later, and preferably a stable Internet connection. The link to the current inlein program is <https://github.com/hyPiRion/inlein/releases/download/0.1.0/inlein>, which you have to download and place somewhere (For example in your Downloads directory).
 
 ### Installing on OS X/Linux
 
